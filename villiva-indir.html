@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villiva'yı indir</title>
+<meta name="description" content="Villiva: kendi köyünü kur, çiftliğini büyüt. Google Play ve App Store'da ücretsiz.">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: linear-gradient(#cfe8b0, #f5efd9); color: #3b2a14; }
+  main { width: min(420px, 90vw); text-align: center; padding: 32px 0; }
+  h1 { font-size: 46px; margin: 0 0 8px; color: #2f5d1e; letter-spacing: 1px; }
+  .alt { margin: 0 0 30px; font-size: 18px; line-height: 1.45; }
+  .btn { display: block; margin: 14px 0; padding: 18px 16px; border-radius: 16px; font-size: 19px;
+         font-weight: 700; text-decoration: none; color: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .18); }
+  .play { background: #2f8a3a; }
+  .apple { background: #1f1f1f; }
+  .not { font-size: 14px; opacity: .75; margin-top: 24px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏡 Villiva</h1>
+  <p class="alt">Kendi köyünü kur, çiftliğini büyüt.<br>Google Play ve App Store'da ücretsiz.</p>
+  <a class="btn play" id="play" href="https://play.google.com/store/apps/details?id=com.ilhan.dedeminkoyu">Google Play'den indir</a>
+  <a class="btn apple" id="apple" href="https://apps.apple.com/tr/app/villiva/id6837613195">App Store'dan indir</a>
+  <p class="not" id="not">Play Store açılmazsa sağ üstteki ⋮ menüsünden “Tarayıcıda aç”ı seç.</p>
+</main>
+<script>
+  var ua = navigator.userAgent || "";
+  var play = document.getElementById("play");
+  var apple = document.getElementById("apple");
+  var playWeb = "https://play.google.com/store/apps/details?id=com.ilhan.dedeminkoyu";
+  if (/android/i.test(ua)) {
+    // Opens the Play Store app straight away, also from Instagram's own browser.
+    play.href = "intent://details?id=com.ilhan.dedeminkoyu#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="
+      + encodeURIComponent(playWeb) + ";end";
+  } else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    play.parentNode.insertBefore(apple, play);
+    document.getElementById("not").style.display = "none";
+  }
+</script>
+</body>
+</html>
